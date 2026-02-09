@@ -101,7 +101,7 @@ class GardenManagement():
             print("Garden recovery system offline.")
 
 
-def main() -> None:
+def test_garden_management() -> None:
     print("=== Garden Management System ===")
     plants = [Plant("tomato", 4, 8),
               Plant("lettuce", 14, 5),
@@ -120,4 +120,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    test_garden_management()
