@@ -11,18 +11,18 @@ class WaterError(GardenError):
 
 
 class Plant():
-    def __init__(self, name: str, water: int, sun: int):
+    def __init__(self, name: str, water: int, sun: int) -> None:
         self.name = name
         self.water = water
         self.sunlight = sun
 
 
 class GardenManagement():
-    def __init__(self):
+    def __init__(self) -> None:
         self.plants = []
         self.water_tank = 2
 
-    def add_plant(self, plant: Plant):
+    def add_plant(self, plant: Plant) -> None:
         try:
             if plant.name == "":
                 raise PlantError("Error adding plant: "
@@ -33,7 +33,7 @@ class GardenManagement():
         except PlantError as error:
             print(error)
 
-    def check_plant_health(self):
+    def check_plant_health(self) -> None:
         try:
             for p in self.plants:
                 if p.water > 10:
@@ -54,7 +54,7 @@ class GardenManagement():
         except PlantError as error:
             print(error)
 
-    def get_some_sun(self):
+    def get_some_sun(self) -> None:
         try:
             for p in self.plants:
                 if p.sunlight >= 11:
@@ -66,7 +66,7 @@ class GardenManagement():
         except PlantError as error:
             print(error)
 
-    def watering(self):
+    def watering(self) -> None:
         print("Opening watering system")
         try:
             for p in self.plants:
@@ -81,7 +81,7 @@ class GardenManagement():
         finally:
             print("Closing watering system (cleanup)")
 
-    def recovery(self):
+    def recovery(self) -> None:
         try:
             if self.water_tank == 0:
                 raise WaterError("Error: The water tank is empty. "
@@ -101,7 +101,7 @@ class GardenManagement():
             print("Garden recovery system offline.")
 
 
-def main():
+def main() -> None:
     print("=== Garden Management System ===")
     plants = [Plant("tomato", 4, 8),
               Plant("lettuce", 14, 5),

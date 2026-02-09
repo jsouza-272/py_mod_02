@@ -12,7 +12,7 @@ def water_plants(plant_list: list) -> None:
         print("Closing watering system (cleanup)")
 
 
-def test_watering_system():
+def test_watering_system() -> None:
     good = ["tomato", "lettuce", "carrots"]
     bad = ["tomato", None, "carrots"]
     print("=== Garden Watering System ===")
